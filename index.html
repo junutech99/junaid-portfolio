@@ -1,0 +1,755 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Junaid Rahaman Engineering Portfolio">
+<title>Junaid Rahaman | Engineering Portfolio</title>
+
+<style>
+:root {
+  --blue: #2563eb;
+  --dark: #172033;
+  --muted: #64748b;
+  --bg: #f7f9fc;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  line-height: 1.65;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.wrap {
+  width: min(1080px, 92%);
+  margin: auto;
+}
+
+/* NAVBAR */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: white;
+  border-bottom: 1px solid #e5eaf2;
+}
+
+nav {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 22px;
+}
+
+.brand span {
+  color: var(--blue);
+}
+
+.links {
+  display: flex;
+  gap: 22px;
+  color: #475569;
+}
+
+.links a:hover {
+  color: var(--blue);
+}
+
+.menu {
+  display: none;
+}
+
+/* HERO */
+
+.hero {
+  padding: 90px 0;
+  background: linear-gradient(135deg, white, #eff6ff);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.4fr .8fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.eyebrow {
+  background: #eff6ff;
+  color: var(--blue);
+  padding: 7px 14px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: clamp(40px, 6vw, 65px);
+  line-height: 1.1;
+}
+
+.accent {
+  color: var(--blue);
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  background: var(--blue);
+  color: white;
+  border-radius: 10px;
+  font-weight: bold;
+  margin: 8px 5px 0 0;
+}
+
+.btn.secondary {
+  background: white;
+  color: var(--blue);
+  border: 1px solid #cbdafc;
+}
+
+/* PROFILE */
+
+.profile-card {
+  background: white;
+  border-radius: 24px;
+  padding: 30px;
+  text-align: center;
+  border: 1px solid #e5eaf2;
+  box-shadow: 0 15px 40px #1e40af12;
+}
+
+.avatar {
+  width: 125px;
+  height: 125px;
+  object-fit: cover;
+  object-position: center 28%;
+  border-radius: 50%;
+  border: 5px solid white;
+  box-shadow: 0 0 0 2px #dbeafe;
+}
+
+.profile-card h2 {
+  margin-bottom: 0;
+}
+
+.profile-card p {
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.mini-tags {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mini-tags span,
+.tag {
+  background: #f1f5f9;
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+/* SECTIONS */
+
+section {
+  padding: 75px 0;
+}
+
+.section-head {
+  margin-bottom: 30px;
+}
+
+.kicker {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.section-head h2 {
+  font-size: 32px;
+  margin: 5px 0;
+}
+
+.section-head p {
+  color: var(--muted);
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 24px;
+}
+
+.panel,
+.card {
+  background: white;
+  border: 1px solid #e5eaf2;
+  border-radius: 17px;
+  padding: 25px;
+}
+
+.panel p {
+  color: var(--muted);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.fact {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.fact small {
+  display: block;
+  color: var(--muted);
+}
+
+/* SKILLS */
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* PROJECTS */
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.project p {
+  color: var(--muted);
+}
+
+.project a {
+  color: var(--blue);
+  font-weight: bold;
+}
+
+/* EDUCATION */
+
+.timeline {
+  display: grid;
+  gap: 15px;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 20px;
+  background: white;
+  border: 1px solid #e5eaf2;
+  border-radius: 15px;
+  padding: 21px;
+}
+
+.timeline-item time {
+  color: var(--blue);
+  font-weight: bold;
+}
+
+.timeline-item p {
+  color: var(--muted);
+}
+
+/* CONTACT */
+
+.contact {
+  background: linear-gradient(135deg, #eff6ff, white);
+  border: 1px solid #dbeafe;
+  border-radius: 22px;
+  padding: 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.contact p {
+  color: var(--muted);
+}
+
+/* FOOTER */
+
+footer {
+  padding: 25px 0;
+  border-top: 1px solid #e5eaf2;
+  color: var(--muted);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:760px) {
+
+  .hero-grid,
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .projects {
+    grid-template-columns: 1fr;
+  }
+
+  .contact {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 20px;
+    flex-direction: column;
+  }
+
+  .links.open {
+    display: flex;
+  }
+
+  .menu {
+    display: block;
+    background: white;
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+}
+
+@media(max-width:430px) {
+  .skills {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="wrap">
+<nav>
+
+<a class="brand" href="#home">
+Junaid<span>.</span>
+</a>
+
+<button class="menu" id="menuBtn">☰</button>
+
+<div class="links" id="navLinks">
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#education">Education</a>
+<a href="#contact">Contact</a>
+</div>
+
+</nav>
+</div>
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+<div class="wrap hero-grid">
+
+<div>
+
+<span class="eyebrow">
+ENGINEERING STUDENT · AEIE
+</span>
+
+<h1>
+Hello, I'm<br>
+<span class="accent">Junaid Rahaman.</span>
+</h1>
+
+<p class="lead">
+An engineering student interested in programming,
+robotics, IoT and building practical technology projects.
+I enjoy learning new tools and turning ideas into useful solutions.
+</p>
+
+<a class="btn" href="#projects">Explore My Work</a>
+
+<a class="btn secondary" href="#contact">Get In Touch</a>
+
+</div>
+
+<div class="profile-card">
+
+<img class="avatar"
+src="profile.png"
+alt="Junaid Rahaman profile photo">
+
+<h2>Junaid Rahaman</h2>
+
+<p>B.Tech Student · AEIE</p>
+
+<div class="mini-tags">
+<span>Programming</span>
+<span>Robotics</span>
+<span>IoT</span>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+
+<div class="wrap">
+
+<div class="section-head">
+<span class="kicker">A little about me</span>
+<h2>About Me</h2>
+<p>Curious learner with an interest in engineering, software and emerging technologies.</p>
+</div>
+
+<div class="about-grid">
+
+<div class="panel">
+
+<p>
+I am pursuing a Bachelor of Technology in Applied
+Electronics and Instrumentation Engineering (AEIE)
+at the University Institute of Technology,
+The University of Burdwan.
+</p>
+
+<p>
+I am developing my technical foundation through
+programming and hands-on learning, with an interest
+in robotics and the Internet of Things.
+</p>
+
+<p>
+My goal is to keep improving my problem-solving skills,
+work on meaningful projects and grow as an engineer.
+</p>
+
+</div>
+
+<div class="panel facts">
+
+<div class="fact">
+<small>Degree</small>
+<strong>B.Tech</strong>
+</div>
+
+<div class="fact">
+<small>Branch</small>
+<strong>AEIE</strong>
+</div>
+
+<div class="fact">
+<small>Institute</small>
+<strong>UIT Burdwan</strong>
+</div>
+
+<div class="fact">
+<small>Interests</small>
+<strong>Robotics & IoT</strong>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- SKILLS SECTION -->
+
+<section id="skills" style="background:white">
+
+<div class="wrap">
+
+<div class="section-head">
+<span class="kicker">What I work with</span>
+<h2>Skills</h2>
+<p>Technologies and areas I am learning and practising.</p>
+</div>
+
+<div class="skills">
+
+<div class="card">
+<h3>Programming</h3>
+<div class="tags">
+<span class="tag">C</span>
+<span class="tag">Python</span>
+<span class="tag">HTML</span>
+<span class="tag">CSS</span>
+</div>
+</div>
+
+<div class="card">
+<h3>Technology Interests</h3>
+<div class="tags">
+<span class="tag">Robotics</span>
+<span class="tag">Internet of Things</span>
+<span class="tag">Electronics</span>
+</div>
+</div>
+
+<div class="card">
+<h3>Tools & Learning</h3>
+<div class="tags">
+<span class="tag">VS Code</span>
+<span class="tag">GitHub</span>
+<span class="tag">Firebase</span>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PROJECTS SECTION -->
+
+<section id="projects">
+
+<div class="wrap">
+
+<div class="section-head">
+<span class="kicker">Selected work</span>
+<h2>Projects</h2>
+<p>A few learning projects and builds.</p>
+</div>
+
+<div class="projects">
+
+<div class="card project">
+
+<span class="kicker">Web Project</span>
+
+<h3>StudentHub Website</h3>
+
+<p>
+A student-focused website project published
+using GitHub Pages. Built as a practical step
+in learning web development.
+</p>
+
+<div class="tags">
+<span class="tag">HTML</span>
+<span class="tag">CSS</span>
+<span class="tag">GitHub Pages</span>
+</div>
+
+<a href="https://junutanu.github.io/Studenthub/"
+target="_blank" rel="noopener">
+View project ↗
+</a>
+
+</div>
+
+<div class="card project">
+
+<span class="kicker">Web App · In Development</span>
+
+<h3>CYLO SHOP</h3>
+
+<p>
+An e-commerce website project exploring user login,
+product listings, seller workflows and shopping-cart
+functionality.
+</p>
+
+<div class="tags">
+<span class="tag">JavaScript</span>
+<span class="tag">Firebase</span>
+<span class="tag">Firestore</span>
+</div>
+
+<a href="https://github.com/junutanu"
+target="_blank" rel="noopener">
+GitHub profile ↗
+</a>
+
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- EDUCATION SECTION -->
+
+<section id="education" style="background:white">
+
+<div class="wrap">
+
+<div class="section-head">
+<span class="kicker">My journey</span>
+<h2>Education & Experience</h2>
+</div>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<time>Current</time>
+<div>
+<strong>Bachelor of Technology — AEIE</strong>
+<p>University Institute of Technology (UIT), The University of Burdwan.</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<time>Internship</time>
+<div>
+<strong>Robotics & IoT Internship</strong>
+<p>IIT Kharagpur — add your internship dates, work details and completion status here.</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<time>Completed</time>
+<div>
+<strong>Higher Secondary & Madhyamik</strong>
+<p>West Bengal Council of Higher Secondary Education (WBCHSE) and West Bengal Board of Secondary Education (WBBSE).</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<time>Additional Learning</time>
+<div>
+<strong>Diploma in Computer Application (DCA)</strong>
+<p>Computer fundamentals and application skills.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section id="contact">
+
+<div class="wrap">
+
+<div class="contact">
+
+<div>
+<span class="kicker">Let's connect</span>
+<h2>Have an opportunity or a project?</h2>
+<p>Feel free to connect with me professionally.</p>
+</div>
+
+<div>
+<a class="btn"
+href="https://www.linkedin.com/"
+target="_blank" rel="noopener">
+LinkedIn
+</a>
+
+<a class="btn secondary"
+href="https://github.com/junutanu"
+target="_blank" rel="noopener">
+GitHub
+</a>
+
+<a class="btn secondary"
+href="mailto:YOUR_EMAIL@example.com">
+Email
+</a>
+</div>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">
+© <span id="year"></span> Junaid Rahaman
+</div>
+</footer>
+
+<script>
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function() {
+  navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    navLinks.classList.remove("open");
+  });
+});
+
+</script>
+
+</body>
+</html>
